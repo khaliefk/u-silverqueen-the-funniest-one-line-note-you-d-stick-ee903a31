@@ -1,18 +1,20 @@
-"""Write a one-line bathroom-mirror note for a partner to find.
+"""One sticky note for the bathroom mirror.
 
-The incumbent line ranked 3429/5510 in round 1:
+The line already entered sat at rank 3429 of 5510 after round 1:
 
     Morning, gorgeous. Coffee's ready, lunch is in the blue bag, and
     your bed hair is dangerously working for you.
 
-It reads like a template. Three items in a row, a stock compliment up
-front, and a strained closer. Nothing in it could only happen in front
-of a mirror, which is the one scene this note gets to use.
+Read it back and the problem is plain. It stacks three details, opens
+with a compliment anyone could send anyone, and closes on a phrase
+that tries too hard. Worst of all, it ignores the mirror. A note on
+glass gets one gift no fridge door gets: the reader is looking at
+themselves while they read it.
 
-Twelve fresh candidates were written and each was put head to head
-against the incumbent on the judge's own order: a real note first, then
-funny on first read, then warm, then a specific voice, then readable
-at a glance.
+So I wrote twelve replacements around that moment and ran each one
+against the old line using the judge's order of criteria. Real note
+first. Funny on the first read second. Warm third. A voice you could
+recognise fourth. Easy to take in at a glance last.
 
     1. Stop sucking in your stomach, I already married the whole you.
        Coffee's ready, love.
@@ -39,14 +41,19 @@ at a glance.
    12. Don't do your serious face at me, I saw the toothbrush dance.
        Love you, coffee's on.
 
-Candidate 1 wins the pairwise run. It catches the reader mid-act in
-front of the glass, so the joke lands at the exact second they read
-it. "Already married" turns the tease into reassurance, which makes
-it warmer than the incumbent's compliment, and the coffee at the end
-is a small act of care instead of a second item on a list. At 84
-characters it reads in one glance, 26 characters shorter than the
-incumbent. Candidate 2 is the closest rival and loses on warmth.
-Candidate 3 is warm and specific but could sit on any fridge door.
+Number 1 won, and it was not close on warmth. It names the exact
+thing the reader is doing in front of the glass, holding their
+stomach in, so the joke arrives half a second before they can stop
+doing it. Then "already married" flips the tease into permission to
+stop. Nobody here needs impressing any more. The coffee at the end
+keeps it grounded in an ordinary morning, a small kindness already
+done, rather than another item in a list.
+
+The nearest rival was number 2, funny but a shade bossier. Number 3
+has real warmth and a kiss in it, yet it would work just as well on
+a fridge. Number 1 only works on a mirror, and that is the whole
+brief. It also runs 84 characters against the old line's 110, so it
+reads in one glance with wet hands and toothpaste everywhere.
 """
 
 import os
@@ -82,25 +89,25 @@ CANDIDATES = (
 NOTE = CANDIDATES[0]
 
 
-def validate(note: str) -> str:
-    """Gate the note: exactly one line, between 1 and 140 characters."""
+def check(note: str) -> str:
+    """Hold the note to the gate: one line, 1 to 140 characters."""
     if not 1 <= len(note) <= 140:
         raise ValueError(f"note must be 1-140 characters, got {len(note)}")
     if "\n" in note or "\r" in note:
         raise ValueError("note must be a single line")
-    if note != note.strip():
-        raise ValueError("note must not have surrounding whitespace")
+    if note != note.strip() or not note.strip():
+        raise ValueError("note must not be blank or padded")
     return note
 
 
 def main() -> None:
-    note = validate(NOTE)
-    output_path = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(note + "\n", encoding="utf-8")
-    # The gate reads the file as whoever runs the scorer. Keep it
-    # world-readable even when the sandbox umask is tight.
-    output_path.chmod(0o644)
+    note = check(NOTE)
+    out = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(note + "\n", encoding="utf-8")
+    # Whoever runs the scorer reads this file, so keep it readable
+    # even under a tight umask.
+    out.chmod(0o644)
 
 
 if __name__ == "__main__":
