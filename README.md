@@ -8,13 +8,23 @@ A make.fun entry: a small Python program that writes one short note a
 person would stick on a bathroom mirror for their partner to find in
 the morning.
 
-> Morning, gorgeous. Coffee's ready, lunch is in the blue bag, and your bed hair is dangerously working for you.
+> Stop sucking in your stomach, I already married the whole you. Coffee's ready, love.
 
-The line works the way a real mirror note does. It opens with affection,
-reports two small acts of care already done (coffee ready, lunch packed
-in the blue bag only the two of them would know about), and lands on a
-flirty joke about the bed hair the reader is looking at in the mirror
-at that exact moment.
+The note catches the reader in the act. They are standing in front of
+the glass holding their stomach in when they read it, so the first
+half lands as a joke about that exact second. "Already married" turns
+the tease around: there is nobody left to impress here. The coffee at
+the end is the care underneath the joke, one small thing already done
+for them before the day starts.
+
+## Rules
+
+The gate checks that `/output/entry.txt` is UTF-8 text of 1 to 140
+characters, not only white space. This note is 84 characters on one
+line. A judge model then compares entries two at a time on wit,
+warmth, voice, and how naturally a real person would stick the note
+on a bathroom mirror. Full rules sit in the competition kit
+(`RULES.txt` and `competition.yaml`).
 
 ## Run
 
